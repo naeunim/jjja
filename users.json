@@ -1,0 +1,35 @@
+[
+  {
+    "username": "naeun",
+    "hash": "$2b$10$Z/3tEkXwK8dlVKWBbHWvG.o/UxOLv624CNx5tHIH736Ho8BzK/oeu",
+    "createdAt": 1762002839937
+  },
+  {
+    "username": "yongha",
+    "hash": "$2b$10$NuLmbpzXgtRoAd7q8df81eYa6cJPPuicxh5zpy0FuEhtlJs4sGiEO",
+    "createdAt": 1762002976192
+  },
+  {
+    "username": "림서희",
+    "hash": "$2b$10$psT7Jg1qaxn8M4NChkTLz.BXDqQRI6YTERkQb0Xmca9NpqPxNbqcO",
+    "createdAt": 1762003123550
+  },
+  {
+    "username": "임나은",
+    "hash": "$2b$10$riRcEf3pIoLDzLiIq9w6xeLLZDJv6p6DNmH.yo71QEdFg2LPg8ESK",
+    "gender": "female",
+    "createdAt": 1762004571009
+  },
+  {
+    "username": "이지윤",
+    "hash": "$2b$10$lrQv062nd7iq3Gw9Mqp.JeGKWJJ/l6RAVjEyLNABsz.CGP.bAvYIO",
+    "gender": "female",
+    "createdAt": 1762004620337
+  },
+  {
+    "username": "최송이",
+    "hash": "$2b$10$LXkkFku29Up8Dx49OxodQOwDUwIpoF/BW1Stb7qPk1l9lTjBUnnsu",
+    "gender": "female",
+    "createdAt": 1762010639221
+  }
+]

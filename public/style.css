@@ -1,0 +1,236 @@
+:root{
+  --card:#ffffff;
+  --ink:#0f1820;
+  --muted:#657684;
+  --shadow:0 18px 40px rgba(0,0,0,.08);
+
+  /* Pink palette */
+  --pink-1:#ff77aa;
+  --pink-2:#ff97c0;
+  --pink-3:#e84f87;
+  --pink-4:#ffc2db;
+  --pink-5:#fff0f6;
+
+  --shell-max:1100px;
+  --main-ratio:68%;
+}
+
+/* 기본 */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans KR","Plus Jakarta Sans",system-ui,Segoe UI,Arial,sans-serif;
+  color:var(--ink);
+  background: linear-gradient(180deg,#fff7fb 0%, #fffafe 40%, #fff 100%);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* 뷰 */
+.view{display:none; min-height:100vh; align-items:center; justify-content:center; padding:28px}
+.view:not(.hidden){display:flex}
+
+/* ===================== SPLASH (연기 제거) ===================== */
+.splash.pink{
+  position:relative; overflow:hidden;
+  background: radial-gradient(1200px 700px at 50% -20%, #ffe6f0 0%, #ffd9ea 35%, #ffeaf5 70%, #fff6fb 100%);
+}
+.splash-headline{position:relative; display:flex; gap:18px; align-items:baseline;}
+.splash-headline .chunk{
+  font-family:"Plus Jakarta Sans","Noto Sans KR",system-ui;
+  font-weight:300; letter-spacing:.3px; font-size:56px; color:var(--pink-3);
+  text-shadow:0 8px 40px rgba(232,79,135,.22); opacity:0;
+}
+@media (max-width:640px){ .splash-headline .chunk{font-size:38px} }
+.splash-headline .left{animation:slideLeftIn .7s cubic-bezier(.2,.8,.2,1) .10s forwards}
+.splash-headline .right{animation:slideRightIn .7s cubic-bezier(.2,.8,.2,1) .60s forwards}
+@keyframes slideLeftIn{from{transform:translateX(-28px);opacity:0} to{transform:none;opacity:1}}
+@keyframes slideRightIn{from{transform:translateX(28px);opacity:0}  to{transform:none;opacity:1}}
+
+/* ===================== LOGIN ===================== */
+.login-pink{
+  position:relative; overflow:hidden;
+  background: radial-gradient(900px 560px at 10% -10%, #fff0f6 0%, #ffe8f2 40%, #fff6fb 100%);
+}
+
+.auth-shell{width:100%; max-width:660px}
+.auth-shell.small{max-width:520px;}
+
+.card{
+  width:100%; background:rgba(255,255,255,.9);
+  border:1px solid #ffdceb; border-radius:22px; padding:26px;
+  box-shadow:0 30px 60px rgba(232,79,135,.08);
+  backdrop-filter: blur(6px);
+  animation: cardIn .35s ease both;
+}
+@keyframes cardIn{from{transform:translateY(6px);opacity:0} to{transform:none;opacity:1}}
+.card h1{
+  margin:0 0 14px 0; font-family:"Plus Jakarta Sans","Noto Sans KR";
+  font-weight:600; letter-spacing:.2px; color:#c64a78;
+}
+
+/* 폼 */
+.form{display:grid; gap:12px}
+.form input,
+.form select{
+  width:100%; padding:14px 14px; border-radius:12px; border:1px solid #ffd6e7;
+  background:#fff; color:var(--ink); outline:none; transition:.15s;
+  font-family:"Noto Sans KR",system-ui; font-weight:300;
+}
+.form select{
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #e14b86 50%),
+    linear-gradient(135deg, #e14b86 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 22px) center,
+    calc(100% - 16px) center,
+    calc(100% - 2.2em) 0.5em;
+  background-size: 6px 6px, 6px 6px, 1px 1.4em;
+  background-repeat: no-repeat;
+}
+.form input:focus,
+.form select:focus{
+  border-color:#ffc2db; box-shadow:0 0 0 4px rgba(255,129,173,.18)
+}
+
+.actions{display:flex; gap:10px; align-items:center; margin-top:6px}
+.msg{color:#9a5c76; font-size:13px; min-height:18px}
+
+/* 버튼 */
+.btn{
+  border:none; cursor:pointer; border-radius:12px; padding:12px 16px;
+  font-weight:800; color:#ffffff;
+  background:linear-gradient(135deg,var(--pink-1),var(--pink-2));
+  box-shadow:0 12px 24px rgba(232,79,135,.22); transition:transform .18s ease, filter .2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0); filter:saturate(1.05)}
+.btn.primary.block{
+  display:block; width:100%; padding:14px 14px;
+  font-size:16px;
+}
+.btn.ghost{
+  background:var(--pink-5); color:#c64a78; border:1px solid #ffd6e7; box-shadow:none;
+}
+.btn.tiny-logout{
+  position:fixed; top:12px; right:12px; z-index:20;
+  padding:8px 12px; border-radius:10px; font-size:12px;
+  box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+/* 멘트 */
+.hint{margin:6px 2px 0; font-size:13px; color:#9a5c76;}
+.linkish{
+  margin-left:4px; padding:0; border:none; background:none; cursor:pointer;
+  color:#e14b86; font-weight:700; text-decoration:underline; text-underline-offset:2px;
+}
+
+/* ===================== CHAT (핑크 테마) ===================== */
+.chat-pink{background: radial-gradient(1200px 700px at 10% -10%, #fff7fb 0%, #fff0f6 50%, #fff 100%);}
+
+.chat-shell{width:100%; max-width:var(--shell-max)}
+.hero{
+  margin-bottom:14px; background:rgba(255,255,255,.88); backdrop-filter: blur(8px);
+  border:1px solid #ffdceb; border-radius:18px; padding:16px 18px; box-shadow: var(--shadow);
+}
+.hero-title{display:flex; align-items:center; gap:12px}
+.hero-title h1{font-family:"Plus Jakarta Sans","Noto Sans KR"; font-size:24px; margin:0; color:#c64a78}
+.hero-title .sub{margin:0; color:#9a5c76; font-weight:500}
+
+.chat-grid{display:grid; grid-template-columns: var(--main-ratio) 1fr; gap:16px}
+.chat-main{display:flex; flex-direction:column; gap:12px; min-width:0}
+.side-card{
+  background:rgba(255,255,255,.95); border:1px solid #ffdceb; border-radius:16px; padding:16px;
+  box-shadow: var(--shadow); align-self:start; position:sticky; top:18px;
+}
+.side-card h3{margin:0 0 8px 0; color:#c65280}
+.side-card ul{margin:0; padding-left:18px; color:#9a5c76; line-height:1.6}
+
+/* ✅ 추천 섹션 스타일 */
+.recs{margin-top:14px; border-top:1px dashed #ffd4e8; padding-top:12px}
+.recs h3{margin:0 0 6px 0; color:#c65280}
+.recs-note{margin:0 0 8px 0; font-size:12px; color:#a1738e}
+/* 기존에 있던 .yt-recs 블록 교체 */
+.yt-recs{
+  display:grid; 
+  gap:10px;
+
+  /* ⬇️ 스크롤 영역 설정 */
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+/* 스크롤 바 조금 얇게(선택) */
+.yt-recs::-webkit-scrollbar{ width:8px }
+.yt-recs::-webkit-scrollbar-thumb{
+  background:#ffd6e7; border-radius:8px;
+}
+.yt-recs::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+.yt-card{
+  display:grid; grid-template-columns: 110px 1fr; gap:10px;
+  border:1px solid #ffdceb; border-radius:12px; overflow:hidden; background:#fff;
+  box-shadow:0 8px 18px rgba(232,79,135,.06); transition:transform .12s ease, box-shadow .12s ease;
+  text-decoration:none; color:inherit;
+}
+.yt-card:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(232,79,135,.10)}
+.yt-thumb{width:110px; height:70px; object-fit:cover; background:#ffe6f1}
+.yt-meta{padding:8px 10px}
+.yt-title{margin:0 0 4px 0; font-weight:700; font-size:13.5px; color:#5a1f35}
+.yt-chan{margin:0; font-size:12px; color:#9a5c76}
+.yt-reason{margin:6px 0 0 0; font-size:12px; color:#80596d}
+
+/* 채팅 본문 */
+.chatlog{
+  min-height:480px; max-height:68vh; overflow:auto; padding:16px;
+  border:1px solid #ffdceb; border-radius:18px; background:#ffffff; box-shadow: var(--shadow);
+  scroll-behavior:smooth; position:relative;
+}
+.msg{display:flex; gap:10px; margin:12px 0; animation:popIn .22s ease; align-items:flex-start}
+@keyframes popIn{from{opacity:0; transform:translateY(4px) scale(.995)} to{opacity:1; transform:none}}
+
+.bubble{
+  max-width:78%; padding:12px 14px; border-radius:14px; line-height:1.6; font-size:15px; word-break:break-word;
+  border:1px solid #ffe5f0; color:var(--ink);
+}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{
+  background:linear-gradient(135deg,#fff5fb,#fff0f7);
+  border-color:#ffdcec;
+}
+.msg.bot .bubble{background:#fffafa}
+.time{font-size:12px; color:#9a5c76; margin-top:4px}
+
+.suggest{display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 8px}
+.chip{
+  padding:8px 12px; border-radius:999px; background:#ffeef6; color:#c65280;
+  border:1px solid #ffd6e7; cursor:pointer; font-weight:700; transition:.15s;
+}
+.chip:hover{transform:translateY(-1px) scale(1.01)}
+
+.composer{
+  display:flex; gap:10px; align-items:end; margin-top:4px; padding:10px;
+  border:1px solid #ffdcec; border-radius:16px; background:#ffffff; box-shadow: var(--shadow);
+}
+#userInput{
+  flex:1; resize:none; background:transparent; outline:none; border:none;
+  color:var(--ink); font-size:14px; line-height:1.45; padding:8px 6px; max-height:160px;
+}
+#userInput::placeholder{ color:#ad7a95; opacity:.9 }
+
+/* 반응형 */
+@media (max-width:980px){
+  :root{ --main-ratio: 100%; }
+  .chat-grid{grid-template-columns: 1fr}
+  .side-card{position:static}
+}
+@media (max-width:640px){
+  .view{padding:16px}
+  .chatlog{max-height:63vh}
+  .btn.tiny-logout{top:10px; right:10px}
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>내 친구 제이슨 💬</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ✨ SPLASH: 연기 제거 -->
+  <section id="view-splash" class="view splash pink">
+    <div class="splash-headline">
+      <span class="chunk left">내 친구</span>
+      <span class="chunk right">제이슨</span>
+    </div>
+  </section>
+
+  <!-- 🔐 로그인 -->
+  <section id="view-login" class="view hidden login-pink">
+    <div class="auth-shell small">
+      <div class="card auth login-card">
+        <h1>로그인</h1>
+        <div class="form">
+          <input id="loginId" placeholder="아이디" autocomplete="username" />
+          <input id="loginPw" type="password" placeholder="비밀번호" autocomplete="current-password" />
+          <button id="loginBtn" class="btn primary block" type="button">로그인</button>
+          <p class="hint">
+            계정이 없다면?
+            <button id="toSignupLink" class="linkish" type="button">회원가입하기</button>
+          </p>
+          <div id="loginMsg" class="msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📝 회원가입 -->
+  <section id="view-signup" class="view hidden">
+    <div class="auth-shell small">
+      <div class="card auth">
+        <h1>회원가입</h1>
+        <div class="form" id="signupForm">
+          <input id="regId" placeholder="아이디" autocomplete="username" />
+          <input id="regPw" type="password" placeholder="비밀번호" autocomplete="new-password" />
+          <select id="regGender">
+            <option value="unknown">성별 선택 (선택)</option>
+            <option value="female">여성</option>
+            <option value="male">남성</option>
+            <option value="other">기타/밝히고 싶지 않음</option>
+          </select>
+          <div class="actions">
+            <button id="regBtn" class="btn primary" type="button">계정 생성</button>
+            <button id="toLoginFromReg" class="btn ghost" type="button">로그인으로</button>
+          </div>
+          <div id="regMsg" class="msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💬 채팅 (LIVE 뱃지 제거 + 추천 섹션 추가) -->
+  <section id="view-chat" class="view hidden chat-pink">
+    <button id="logoutBtn" class="btn tiny-logout" title="로그아웃" type="button">로그아웃</button>
+
+    <div class="chat-shell">
+      <header class="hero">
+        <div class="hero-title">
+          <!-- <span class="badge">LIVE</span>  삭제 -->
+          <h1>내 친구 제이슨</h1>
+          <p class="sub">따뜻하고 간결한 연애상담 챗봇</p>
+        </div>
+      </header>
+
+      <main class="chat-grid">
+        <div class="chat-main">
+          <div id="chatLog" class="chatlog" aria-live="polite"></div>
+
+          <div class="suggest">
+            <button class="chip" data-pack="0" type="button">저녁 메뉴 추천해줘</button>
+            <button class="chip" data-pack="0" type="button">고백 타이밍 언제가 좋아?</button>
+            <button class="chip" data-pack="0" type="button">답장 늦을 때 뭐라고 말해?</button>
+            <button class="chip" data-pack="0" type="button">헤어진 후 연락, 어떻게 해?</button>
+          </div>
+
+          <form id="composer" class="composer">
+            <textarea id="userInput" rows="1" placeholder="제이슨에게 고민을 말해봐... (Enter 전송, Shift+Enter 줄바꿈)" autocomplete="off"></textarea>
+            <button id="sendBtn" class="btn primary" type="submit">보내기</button>
+          </form>
+        </div>
+
+        <aside class="side-card">
+          <h3>Tip</h3>
+          <ul>
+            <li>구체적으로 상황을 알려주면 더 도움이 돼요.</li>
+            <li>너무 길면 핵심만 2~3문장으로 요약해줘도 좋아요.</li>
+            <li>상담은 참고용, 결정은 내 마음이 우선! 💗</li>
+          </ul>
+
+          <!-- ✅ 새로운 추천 섹션 -->
+          <div class="recs">
+            <h3>맞춤 영상 추천</h3>
+            <p class="recs-note">최근 대화를 기준으로 도움이 될만한 유튜브 영상을 골라드려요.</p>
+            <div id="ytRecs" class="yt-recs" aria-live="polite"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
